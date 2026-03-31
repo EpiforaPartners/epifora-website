@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPIFORA Partners — Leadership & Strategy Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --ink-light: #3a3832;
+    --cream: #f7f4ef;
+    --warm-white: #fdfcf9;
+    --gold: #b89a5e;
+    --gold-light: #d4b87a;
+    --rule: #d8d2c8;
+    --muted: #8a8278;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(253, 252, 249, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--rule); }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: var(--ink);
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* ── SHARED ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section { padding: 110px 0; }
+
+  .label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .display-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .body-text {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.8;
+  }
+
+  .rule {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 28px 0;
+  }
+
+  .btn {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 32px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--warm-white);
+  }
+  .btn-primary:hover { background: var(--gold); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--warm-white);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  .btn-ghost:hover {
+    background: var(--gold);
+    color: var(--warm-white);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding-top: 120px;
+    padding-bottom: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 45%;
+    height: 80%;
+    background: radial-gradient(ellipse at center, rgba(184,154,94,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-heading {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw, 5.2rem);
+    font-weight: 300;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+  .hero-heading em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+
+  .hero-founder {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .founder-initials {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: var(--ink);
+    color: var(--warm-white);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.04em;
+  }
+
+  .founder-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .founder-title {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-framework-card {
+    background: var(--ink);
+    color: var(--warm-white);
+    padding: 52px 44px;
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .hero-framework-card::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+  }
+
+  .framework-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .framework-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .framework-step {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .framework-step:last-child { border-bottom: none; }
+
+  .step-number {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .step-name {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--cream);
+    padding: 40px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stat-item {
+    padding: 16px 40px;
+    border-right: 1px solid var(--rule);
+    text-align: left;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--gold); }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── PROBLEM ── */
+  #problem {
+    background: var(--ink);
+    color: var(--warm-white);
+  }
+
+  #problem .label { color: rgba(184,154,94,0.9); }
+  #problem .section-heading { color: var(--warm-white); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+
+  .problem-intro {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.75;
+    max-width: 400px;
+  }
+
+  .problem-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .problem-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .problem-item:first-child { padding-top: 0; }
+  .problem-item:last-child { border-bottom: none; }
+
+  .problem-num {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--gold);
+    padding-top: 2px;
+  }
+
+  .problem-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 6px;
+    color: var(--warm-white);
+  }
+
+  .problem-desc {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── SOLUTION ── */
+  #solution { background: var(--warm-white); }
+
+  .solution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .solution-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pillar {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+  .pillar:first-child { padding-top: 0; }
+
+  .pillar-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--gold);
+  }
+
+  .pillar-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .pillar-desc {
+    font-size: 0.83rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  .solution-right {
+    background: var(--cream);
+    padding: 44px;
+    position: relative;
+  }
+
+  .solution-right::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--gold);
+    z-index: -1;
+  }
+
+  .solution-quote {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .solution-tagline {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--cream); }
+
+  .products-intro {
+    max-width: 620px;
+    margin-bottom: 64px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .product-card {
+    background: var(--warm-white);
+    padding: 44px 36px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card.featured {
+    background: var(--ink);
+    color: var(--warm-white);
+  }
+
+  .product-card.featured .product-label { color: var(--gold); }
+  .product-card.featured .product-price { color: var(--gold); }
+  .product-card.featured .product-body { color: rgba(255,255,255,0.65); }
+  .product-card.featured .outcome-item { color: rgba(255,255,255,0.75); }
+  .product-card.featured .product-for { color: rgba(255,255,255,0.5); border-color: rgba(255,255,255,0.1); }
+  .product-card.featured .product-title { color: var(--warm-white); }
+  .product-card.featured .product-tag { background: var(--gold); color: var(--warm-white); }
+
+  .product-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--warm-white);
+    padding: 5px 12px;
+    margin-bottom: 28px;
+    align-self: flex-start;
+  }
+
+  .product-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .product-title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .product-for {
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .product-body {
+    font-size: 0.83rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex-grow: 1;
+  }
+
+  .outcomes-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .outcome-item {
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    padding: 6px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .outcome-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 5px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--ink);
+    margin: 28px 0 20px;
+  }
+
+  .product-price-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── WHY EPIFORA ── */
+  #why { background: var(--warm-white); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .why-left .section-heading { margin-bottom: 24px; }
+
+  .why-left p {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+
+  .comparison-table th {
+    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .comparison-table th:first-child { padding-left: 0; }
+
+  .comparison-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-light);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .comparison-table td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    padding-left: 0;
+    min-width: 140px;
+  }
+
+  .comparison-table tr.epifora-row td {
+    color: var(--ink);
+    background: rgba(184,154,94,0.06);
+  }
+
+  .comparison-table tr.epifora-row td:first-child {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── IDEAL CLIENTS ── */
+  #clients { background: var(--cream); }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .client-card {
+    background: var(--warm-white);
+    padding: 36px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .client-index {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--rule);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .client-type {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .client-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── FINAL CTA ── */
+  #cta {
+    background: var(--ink);
+    color: var(--warm-white);
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: 'EPIFORA';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: clamp(120px, 18vw, 200px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.1em;
+  }
+
+  .cta-label { color: var(--gold); margin-bottom: 24px; }
+
+  .cta-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.15;
+    max-width: 680px;
+    margin: 0 auto 20px;
+  }
+  .cta-heading em { font-style: italic; color: var(--gold); }
+
+  .cta-sub {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 60px;
+  }
+
+  .btn-light {
+    background: var(--warm-white);
+    color: var(--ink);
+  }
+  .btn-light:hover { background: var(--gold); color: var(--warm-white); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--warm-white);
+    border: none;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .cta-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin: 0 auto 40px;
+  }
+
+  .cta-contact {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+  }
+  .cta-contact a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0908;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em;
+  }
+  .footer-logo span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    #hero { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { display: none; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+    .solution-grid { grid-template-columns: 1fr; gap: 40px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 40px; }
+    .clients-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">EPIFORA<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#products">Programs</a></li>
+    <li><a href="#why">Why Epifora</a></li>
+    <li><a href="#clients">Who It's For</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Book a Session</a>
+</nav>
+
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container" style="display:contents;">
+    <div style="padding: 0 60px;">
+      <p class="hero-eyebrow">Leadership &amp; Strategy Consultancy</p>
+      <h1 class="hero-heading">
+        From Compliance<br>to <em>Clarity.</em><br>From Confusion<br>to <em>Command.</em>
+      </h1>
+      <p class="hero-sub">
+        EPIFORA Partners works with professionals, founders, and leadership teams to build structured thinking, decisive leadership, and aligned execution — grounded in governance and strategic clarity.
+      </p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn btn-primary">Book a Session</a>
+        <a href="#products" class="btn btn-outline">Enquire Workshop</a>
+        <a href="#products" class="btn btn-ghost">Explore Program</a>
+      </div>
+      <div class="hero-founder">
+        <div class="founder-initials">GN</div>
+        <div>
+          <div class="founder-name">Gaurangi Nakashe</div>
+          <div class="founder-title">
+            Company Secretary &nbsp;|&nbsp; Strategic Business &amp; Compliance Advisor<br>
+            Leadership &amp; Clarity Coach
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" style="padding-right: 60px;">
+      <div class="hero-framework-card">
+        <div class="framework-label">The EPIFORA Framework</div>
+        <div class="framework-steps">
+          <div class="framework-step">
+            <div class="step-number">01</div>
+            <div class="step-name">Clarity</div>
+            <div class="step-desc">Structured thinking under pressure</div>
+          </div>
+          <div class="framework-step">
+            <div class="step-number">02</div>
+            <div class="step-name">Structure</div>
+            <div class="step-desc">Decision-making with governance depth</div>
+          </div>
+          <div class="framework-step">
+            <div class="step-number">03</div>
+            <div class="step-name">Alignment</div>
+            <div class="step-desc">Teams that think and execute together</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">12<span>+</span></div>
+        <div class="stat-label">Years in Governance &amp; Strategy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Core Frameworks Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">ICF</div>
+        <div class="stat-label">Informed Coaching Methodology</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">CS<span>+</span></div>
+        <div class="stat-label">Company Secretary Expertise</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="reveal">
+        <span class="label">The Problem</span>
+        <h2 class="section-heading" style="color:var(--warm-white);">
+          Most Leaders<br>Know the Rules.<br>
+          Few Can Navigate<br>the Complexity.
+        </h2>
+        <span class="rule" style="background: rgba(184,154,94,0.5);"></span>
+        <p class="problem-intro">
+          Compliance without strategic thinking stalls careers. Technical competence without leadership alignment derails teams. Knowing what to do is not the same as knowing how to lead.
+        </p>
+      </div>
+      <div class="problem-items reveal reveal-delay-2">
+        <div class="problem-item">
+          <div class="problem-num">01</div>
+          <div>
+            <div class="problem-title">Decision Paralysis</div>
+            <div class="problem-desc">Overthinking replaces action. Leaders spend more time second-guessing than deciding — and it costs speed, credibility, and momentum.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">02</div>
+          <div>
+            <div class="problem-title">Compliance Without Strategy</div>
+            <div class="problem-desc">Governance expertise is strong, but strategic business thinking remains underdeveloped. Technical professionals get boxed into advisory roles instead of leading them.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">03</div>
+          <div>
+            <div class="problem-title">Lack of Clarity Under Pressure</div>
+            <div class="problem-desc">When the stakes rise, thinking gets muddled. Structured frameworks for decision-making are absent — leaving leaders reactive rather than deliberate.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">04</div>
+          <div>
+            <div class="problem-title">Team Misalignment</div>
+            <div class="problem-desc">Leaders and teams operate from different assumptions. Poor alignment at the top creates execution gaps at every level below.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SOLUTION -->
+<section id="solution" class="section">
+  <div class="container">
+    <span class="label reveal">The EPIFORA Approach</span>
+    <h2 class="section-heading reveal">Structure Meets Strategy.<br>Governance Meets Growth.</h2>
+    <div class="solution-grid">
+      <div class="solution-pillars">
+        <div class="pillar reveal">
+          <div class="pillar-icon">C</div>
+          <div>
+            <div class="pillar-name">ICF-Informed Coaching</div>
+            <div class="pillar-desc">Coaching grounded in internationally recognised frameworks — focused on structured thinking, decision clarity, and behavioural alignment in professional contexts.</div>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-1">
+          <div class="pillar-icon">G</div>
+          <div>
+            <div class="pillar-name">Governance Lens</div>
+            <div class="pillar-desc">A rare advantage: bringing Company Secretary expertise into leadership development. Compliance is not separated from strategy — it is embedded within it.</div>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-2">
+          <div class="pillar-icon">S</div>
+          <div>
+            <div class="pillar-name">Strategic Thinking Frameworks</div>
+            <div class="pillar-desc">Practical tools and decision-making models that translate into daily leadership behaviour — not theory that stays in the room.</div>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-3">
+          <div class="pillar-icon">A</div>
+          <div>
+            <div class="pillar-name">Team Alignment Systems</div>
+            <div class="pillar-desc">Helping leadership teams build shared mental models, agreed decision protocols, and execution rhythms that hold under pressure.</div>
+          </div>
+        </div>
+      </div>
+      <div class="solution-right reveal reveal-delay-2">
+        <p class="solution-quote">"The goal is not to make better decisions once. It is to build leaders who think better — consistently."</p>
+        <span class="rule"></span>
+        <p class="solution-tagline">Clarity &rarr; Structure &rarr; Alignment</p>
+        <p style="font-size:0.83rem; color:var(--ink-light); margin-top:28px; line-height:1.8;">
+          EPIFORA works at the intersection of governance expertise, strategic facilitation, and professional coaching — a combination that very few practitioners bring to the same engagement.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <div class="container">
+    <div class="products-intro reveal">
+      <span class="label">Programs &amp; Engagements</span>
+      <h2 class="section-heading">Three Ways to Engage</h2>
+      <span class="rule"></span>
+      <p class="body-text">From a focused 60-minute session to a comprehensive 3-month leadership program — each engagement is designed for measurable outcome, not general awareness.</p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card reveal">
+        <span class="product-tag">Session</span>
+        <div class="product-label">60 Minutes</div>
+        <div class="product-title">Clarity in Decision-Making for Leaders</div>
+        <div class="product-for">
+          For professionals, Company Secretaries, and founders who face a specific decision, challenge, or clarity gap.
+        </div>
+        <div class="product-body">
+          A focused, structured session to diagnose the thinking gap, map decision constraints, and arrive at a clear course of action. No generic advice. No open-ended reflection. Structured input and structured output.
+        </div>
+        <div class="outcomes-label">What You Leave With</div>
+        <div class="outcome-item">A clear framing of your decision or challenge</div>
+        <div class="outcome-item">Identified constraints and blind spots</div>
+        <div class="outcome-item">A decision pathway with next steps</div>
+        <div class="product-price">
+          &#8377;1,500 &ndash; &#8377;2,500
+          <div class="product-price-sub">Per session &nbsp;|&nbsp; Online or in-person</div>
+        </div>
+        <a href="#cta" class="btn btn-primary" style="margin-top:auto;">Book Now</a>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card featured reveal reveal-delay-1">
+        <span class="product-tag" style="background: var(--gold); color: #fff;">Signature</span>
+        <div class="product-label">3-Month Program</div>
+        <div class="product-title">EPIFORA Leadership Architecture&#8482;</div>
+        <div class="product-for" style="border-color: rgba(255,255,255,0.1);">
+          For senior professionals, Company Secretaries, founders scaling their business, and leadership teams.
+        </div>
+        <div class="product-body">
+          A 12-week cohort program combining group coaching, decision-making frameworks, team alignment tools, case-based simulations, and structured accountability. Built for sustained leadership change — not a workshop effect.
+        </div>
+        <div class="outcomes-label" style="color: rgba(255,255,255,0.35);">Program Includes</div>
+        <div class="outcome-item">Weekly live coaching and facilitation sessions</div>
+        <div class="outcome-item">Strategic decision-making frameworks</div>
+        <div class="outcome-item">Team alignment tools and protocols</div>
+        <div class="outcome-item">Case-based simulations</div>
+        <div class="outcome-item">Reflection and accountability systems</div>
+        <div class="product-price">
+          &#8377;75,000 &ndash; &#8377;1,50,000
+          <div class="product-price-sub" style="color:rgba(255,255,255,0.35);">Per participant &nbsp;|&nbsp; 12 weeks</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto;">
+          <a href="#cta" class="btn btn-light">Apply for Program</a>
+          <a href="#cta" class="btn btn-ghost">Book a Discovery Call</a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card reveal reveal-delay-2">
+        <span class="product-tag">Workshop</span>
+        <div class="product-label">1-Day Format</div>
+        <div class="product-title">Leadership Beyond Compliance</div>
+        <div class="product-for">
+          For corporates, ICSI chapters, governance teams, and senior leadership cohorts.
+        </div>
+        <div class="product-body">
+          An intensive, case-based workshop that moves participants from compliance thinking to strategic leadership. Interactive. Facilitated. Outcome-driven. Structured around real decision scenarios from Indian corporate contexts.
+        </div>
+        <div class="outcomes-label">Key Modules</div>
+        <div class="outcome-item">Decision-making under ambiguity</div>
+        <div class="outcome-item">Governance and strategic alignment</div>
+        <div class="outcome-item">Leadership communication and accountability</div>
+        <div class="outcome-item">Team alignment protocols</div>
+        <div class="product-price">
+          &#8377;50,000 &ndash; &#8377;3,00,000
+          <div class="product-price-sub">Per engagement &nbsp;|&nbsp; Custom formats available</div>
+        </div>
+        <a href="#cta" class="btn btn-primary" style="margin-top: auto;">Enquire Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- WHY EPIFORA -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-left reveal">
+        <span class="label">Why EPIFORA</span>
+        <h2 class="section-heading">Not a Trainer.<br>Not Just a Coach.<br>Something Different.</h2>
+        <span class="rule"></span>
+        <p>Most leadership development falls into one of two camps: trainers who deliver frameworks without application, or coaches who focus on mindset without structure. Neither is sufficient for professionals who need to lead in governance-heavy, high-stakes environments.</p>
+        <p>EPIFORA is built at the intersection of all four: <strong>Structure. Strategy. Clarity. Alignment.</strong> With a Company Secretary's precision and a coach's depth.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>What They Offer</th>
+              <th>What's Missing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Trainers</td>
+              <td>Frameworks, content, models</td>
+              <td>Application, personalisation, depth</td>
+            </tr>
+            <tr>
+              <td>Mindset Coaches</td>
+              <td>Reflection, awareness, confidence</td>
+              <td>Structure, governance lens, strategy</td>
+            </tr>
+            <tr>
+              <td>HR Programmes</td>
+              <td>Broad skills, team activities</td>
+              <td>Context-specific, senior-level rigour</td>
+            </tr>
+            <tr class="epifora-row">
+              <td>EPIFORA Partners</td>
+              <td>Clarity + Structure + Alignment + Strategy</td>
+              <td>Nothing critical</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- IDEAL CLIENTS -->
+<section id="clients" class="section">
+  <div class="container">
+    <span class="label reveal">Ideal Clients</span>
+    <h2 class="section-heading reveal">Built for Professionals<br>Who Lead in High-Stakes Environments</h2>
+    <div class="clients-grid">
+      <div class="client-card reveal">
+        <div class="client-index">01</div>
+        <div>
+          <div class="client-type">Company Secretaries &amp; Governance Professionals</div>
+          <div class="client-desc">CS professionals who have built deep compliance expertise and are ready to step into strategic leadership — and need the thinking frameworks to match.</div>
+        </div>
+      </div>
+      <div class="client-card reveal reveal-delay-1">
+        <div class="client-index">02</div>
+        <div>
+          <div class="client-type">Founders &amp; Entrepreneurs</div>
+          <div class="client-desc">Founders scaling past early-stage who need structured decision-making, governance clarity, and the ability to align a leadership team around shared objectives.</div>
+        </div>
+      </div>
+      <div class="client-card reveal reveal-delay-2">
+        <div class="client-index">03</div>
+        <div>
+          <div class="client-type">Corporate Leadership Teams</div>
+          <div class="client-desc">Senior teams where misalignment at the top is creating execution friction below — needing shared frameworks, clearer decision protocols, and structured facilitation.</div>
+        </div>
+      </div>
+      <div class="client-card reveal reveal-delay-3">
+        <div class="client-index">04</div>
+        <div>
+          <div class="client-type">Professional Institutions (ICSI &amp; Similar)</div>
+          <div class="client-desc">Institutions looking to upskill their members with strategic leadership capabilities that go beyond technical compliance knowledge.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="container" style="position: relative; z-index: 1;">
+    <span class="label cta-label reveal">Begin the Engagement</span>
+    <h2 class="cta-heading reveal">
+      The Next Decision You Make<br>Should Come from <em>Clarity.</em>
+    </h2>
+    <p class="cta-sub reveal">
+      Three entry points. One framework. Choose the engagement that fits where you are right now.
+    </p>
+    <div class="cta-buttons reveal">
+      <a href="mailto:hello@epiforapartners.com" class="btn btn-light">Book a 60-Min Session</a>
+      <a href="mailto:hello@epiforapartners.com" class="btn btn-gold">Apply for the Program</a>
+      <a href="mailto:hello@epiforapartners.com" class="btn btn-outline" style="color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.2);">Enquire Workshop</a>
+    </div>
+    <div class="cta-divider"></div>
+    <p class="cta-contact reveal">
+      Write to us at <a href="mailto:hello@epiforapartners.com">hello@epiforapartners.com</a> &nbsp;&middot;&nbsp; Based in India &nbsp;&middot;&nbsp; Engagements online &amp; in-person
+    </p>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">EPIFORA<span>.</span> Partners</div>
+      <div class="footer-copy">&copy; 2025 EPIFORA Partners. All rights reserved. &nbsp;|&nbsp; Leadership &amp; Strategy Consultancy, India</div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Hero instant reveal
+  document.querySelectorAll('#hero .reveal, #hero .hero-eyebrow, #hero .hero-heading, #hero .hero-sub, #hero .hero-ctas, #hero .hero-founder').forEach(el => {
+    el.classList.add('visible');
+  });
+</script>
+</body>
+</html>
